@@ -467,7 +467,8 @@ pub fn build_ui(app: &adw::Application, initial_path: Option<PathBuf>) {
             let state = state.clone();
             let widgets = widgets.clone();
             let store = store.clone();
-            dialog.open(Some(&widgets.window), gio::Cancellable::NONE, move |res| {
+            let window = widgets.window.clone();
+            dialog.open(Some(&window), gio::Cancellable::NONE, move |res| {
                 if let Ok(file) = res
                     && let Some(path) = file.path()
                 {
@@ -701,7 +702,7 @@ pub fn build_ui(app: &adw::Application, initial_path: Option<PathBuf>) {
             let res = match detect_kind(&path) {
                 Some(DocumentKind::Pdf) => scrub_pdf_metadata(&path, &path, true).map_err(|e| e.to_string()),
                 Some(DocumentKind::Image) => strip_image_metadata(&path, &path).map(|_| ()).map_err(|e| e.to_string()),
-                None => return,
+                Some(DocumentKind::Model3D) | None => return,
             };
             match res {
                 Ok(()) => open_document(path, &state, &widgets, store.as_ref()),

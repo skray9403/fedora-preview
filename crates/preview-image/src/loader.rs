@@ -35,7 +35,7 @@ pub struct LoadedImage {
 /// GPU-ready `gdk4::Texture` along with image dimensions and format info.
 pub async fn load_image(path: &Path) -> Result<LoadedImage, ImageError> {
     let file = gio::File::for_path(path);
-    let image = glycin::Loader::new(file)
+    let mut image = glycin::Loader::new(file)
         .load()
         .await
         .map_err(|e| ImageError::Load(e.to_string()))?;
