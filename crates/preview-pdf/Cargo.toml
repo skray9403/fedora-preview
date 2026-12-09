@@ -1,0 +1,17 @@
+[package]
+name = "preview-pdf"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Poppler-backed PDF renderer with bounded LRU gdk::Texture cache, dark-mode inversion, and lopdf structural editing"
+
+[features]
+default = ["gtk-poppler"]
+gtk-poppler = ["dep:poppler-rs", "dep:gdk4", "dep:glib", "dep:cairo-rs"]
+
+[dependencies]
+lopdf.workspace = true
+poppler-rs = { workspace = true, optional = true }
+gdk4 = { workspace = true, optional = true }
+glib = { workspace = true, optional = true }
+cairo-rs = { workspace = true, optional = true }

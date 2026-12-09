@@ -1,0 +1,9 @@
+[package]
+name = "preview-versions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Unprivileged Btrfs reflink (FICLONE) per-file version snapshots with hardlink/copy fallback"
+
+[dependencies]
+rustix.workspace = true

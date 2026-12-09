@@ -1,0 +1,29 @@
+[package]
+name = "preview-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Dual-mode GTK4 + Libadwaita shell for Fedora Preview"
+
+[features]
+default = ["gui"]
+gui = [
+    "dep:gtk4",
+    "dep:gdk4",
+    "dep:gio",
+    "dep:glib",
+    "dep:libadwaita",
+    "preview-pdf/gtk-poppler",
+    "preview-image/glycin-gtk",
+    "preview-image/gegl-c",
+]
+
+[dependencies]
+gtk4 = { workspace = true, optional = true }
+gdk4 = { workspace = true, optional = true }
+gio = { workspace = true, optional = true }
+glib = { workspace = true, optional = true }
+libadwaita = { workspace = true, optional = true }
+preview-versions = { path = "../preview-versions" }
+preview-pdf = { path = "../preview-pdf", default-features = false }
+preview-image = { path = "../preview-image", default-features = false }

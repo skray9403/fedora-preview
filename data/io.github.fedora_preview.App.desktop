@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Fedora Preview
+GenericName=Document & Image Preview
+Comment=Dual-mode PDF, image, and 3D viewer and editor with Btrfs version history
+Exec=preview-app %F
+Icon=org.gnome.Papers
+Terminal=false
+Categories=Graphics;Office;Viewer;GTK;
+MimeType=application/pdf;image/png;image/jpeg;image/webp;image/gif;image/tiff;image/avif;image/heif;image/bmp;image/svg+xml;model/obj;
+StartupNotify=true

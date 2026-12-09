@@ -1,0 +1,16 @@
+[package]
+name = "preview-image"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Sandboxed Glycin image loader/exporter and non-destructive GEGL edit pipeline"
+
+[features]
+default = ["glycin-gtk", "gegl-c"]
+glycin-gtk = ["dep:glycin", "dep:gdk4", "dep:gio"]
+gegl-c = []
+
+[dependencies]
+glycin = { workspace = true, optional = true }
+gdk4 = { workspace = true, optional = true }
+gio = { workspace = true, optional = true }

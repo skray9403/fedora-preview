@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/preview-versions",
+    "crates/preview-app",
+    "crates/preview-pdf",
+    "crates/preview-image",
+    "crates/preview-ml-worker",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[workspace.dependencies]
+libadwaita = "0.9.2"
+gtk4 = "0.11"
+gdk4 = "0.11"
+gio = "0.22"
+glib = "0.22"
+cairo-rs = "0.22"
+poppler-rs = "0.26.0"
+lopdf = "0.35"
+glycin = { version = "4.0.5", features = ["gdk4"] }
+rustix = { version = "1", features = ["fs"] }
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["load-dynamic", "ndarray"] }
+ndarray = "0.17"

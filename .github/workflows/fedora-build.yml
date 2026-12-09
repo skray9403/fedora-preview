@@ -1,0 +1,66 @@
+name: Build Fedora Preview
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-fedora:
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:latest
+
+    env:
+      CARGO_TERM_COLOR: always
+
+    steps:
+      - name: Install Fedora system dependencies
+        run: |
+          dnf install -y --setopt=install_weak_deps=False \
+            git \
+            tar \
+            gzip \
+            rust \
+            cargo \
+            gcc \
+            gcc-c++ \
+            pkg-config \
+            gtk4-devel \
+            libadwaita-devel \
+            poppler-glib-devel \
+            gegl04-devel \
+            fontconfig-devel \
+            libseccomp-devel \
+            glycin-loaders \
+            bubblewrap \
+            openssl-devel \
+            clang-devel
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run pure-Rust workspace tests
+        run: cargo test --workspace --no-default-features
+
+      - name: Build release binaries
+        run: cargo build --workspace --release
+
+      - name: Package release tarball
+        run: |
+          mkdir -p dist/fedora-preview
+          cp target/release/preview-app dist/fedora-preview/
+          cp target/release/preview-ml-worker dist/fedora-preview/
+          cp data/io.github.fedora_preview.App.desktop dist/fedora-preview/
+          cp install.sh dist/fedora-preview/
+          cp README.md dist/fedora-preview/
+          tar -czf fedora-preview-linux-x86_64.tar.gz -C dist fedora-preview
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fedora-preview-linux-x86_64
+          path: fedora-preview-linux-x86_64.tar.gz
+          retention-days: 30

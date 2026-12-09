@@ -1,0 +1,10 @@
+[package]
+name = "preview-ml-worker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Ephemeral ONNX Runtime helper for on-demand background removal"
+
+[dependencies]
+ort.workspace = true
+ndarray.workspace = true
