@@ -42,7 +42,7 @@ pub async fn load_image(path: &Path) -> Result<LoadedImage, ImageError> {
 
     let details = image.details();
     let mime_type = image.mime_type().to_string();
-    let format_name = details.format_name().map(str::to_owned);
+    let format_name = details.info_format_name().map(str::to_owned);
 
     let frame = image
         .next_frame()
